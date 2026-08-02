@@ -5,45 +5,61 @@
 
 
 <script>
-// AMIBA ANTI-SAVE V3 - VALID SYNTAX
+// Ce script bloque l'inspection et l'enregistrement du site web 
 (function(){
+  'use strict';
+  
+  // 1. Bloquer clic droit
+  document.addEventListener('contextmenu', e => e.preventDefault(), {capture:true});
+  
+  // 2. Bloquer drag pour empêcher de sauvegarder des images
+  document.addEventListener('dragstart', e => e.preventDefault(), {capture:true});
+
+  // 3. Bloquer tous les raccourcis de dev + sauvegarde
   document.addEventListener('keydown', function(e){
-    var k = e.key.toLowerCase();
-    if((e.ctrlKey || e.metaKey) && (k==='s' || k==='p' || k==='u')){
-      e.preventDefault(); e.stopPropagation(); return false;
+    const k = e.key.toLowerCase();
+    
+    // Ctrl+S = Enregistrer, Ctrl+P = Imprimer, Ctrl+U = Voir source
+    if((e.ctrlKey || e.metaKey) && ['s','p','u'].includes(k)){
+      e.preventDefault(); e.stopPropagation(); 
     }
-    if(e.key==='F12' || (e.ctrlKey && e.shiftKey && (k==='i' || k==='j' || k==='c'))){
-      e.preventDefault(); return false;
+    
+    // F12, Ctrl+Shift+I/J/C = DevTools
+    if(e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['i','j','c'].includes(k))){
+      e.preventDefault(); e.stopPropagation();
     }
   }, {capture:true});
 
-  document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
-  document.addEventListener('dragstart', function(e){ e.preventDefault(); });
-
+  // 4. Bloquer si on ouvre le fichier en local
   if(location.protocol === 'file:'){
-    document.open();
-    document.write('<html><body style="background:#0A0A0A;color:#444;display:grid;place-items:center;height:100vh;font-family:monospace">Protected - file blocked</body></html>');
-    document.close();
-    throw 0;
+    document.documentElement.innerHTML = '';
   }
 
-  var _dev=false;
-  setInterval(function(){
-    var w = window.outerWidth - window.innerWidth;
-    var h = window.outerHeight - window.innerHeight;
-    if(w>200 || h>200){
-      if(!_dev){
-        _dev=true;
-        try{localStorage.removeItem('amiba_auth_v24'); sessionStorage.clear();}catch(e){}
-        document.body.style.display='none';
-        setTimeout(function(){
-          document.body.innerHTML='<div style="background:#0A0A0A;color:#E10600;display:grid;place-items:center;height:100vh;font-family:monospace"><h2>Protection active</h2></div>';
-          document.body.style.display='grid';
-          setTimeout(function(){location.reload();},1500);
-        },300);
+  // 5. Détection DevTools SANS effet visuel
+  let devtoolsOpen = false;
+  const threshold = 160; // si la fenêtre devtools fait +160px
+
+  setInterval(() => {
+    const widthDiff = window.outerWidth - window.innerWidth;
+    const heightDiff = window.outerHeight - window.innerHeight;
+    
+    if(widthDiff > threshold || heightDiff > threshold){
+      if(!devtoolsOpen){
+        devtoolsOpen = true;
+        // ACTION SILENCIEUSE: On vide juste le cache et on ignore
+        try{ sessionStorage.clear(); }catch(e){}
+        // On ne touche PAS au body. La page reste normale.
       }
-    } else { _dev=false; }
-  },1000);
+    } else {
+      devtoolsOpen = false;
+    }
+  }, 500); // check toutes les 0.5s
+
+  // 6. Bloquer console.log pour éviter le debug
+  if(typeof console !== "undefined"){
+    console.log = console.warn = console.error = console.info = function(){};
+  }
+
 })();
 </script>
 
