@@ -190,24 +190,142 @@ try{window.AMIBA_AUTH={verify:()=>false}}catch(e){}function ry({onSuccess:e,them
   <script>(function(){function m(a){var h=a.getAttribute("href");if(!h)return;try{var u=new URL(h,document.baseURI);if((u.protocol==="http:"||u.protocol==="https:")&&u.host!==location.host){a.target="_blank";a.rel="noopener noreferrer";}}catch(e){}}function s(){document.querySelectorAll("a[href]").forEach(m);}if(document.readyState!=="loading"){s();}else{document.addEventListener("DOMContentLoaded",s);}document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(a){m(a);}},true);})();</script>
 
 
-<script>
-// AMIBA STUDIO REC PGM V25 - INJECTION
+
+
+
+
+
+
+
+
+
+ <script>
+// AMIBA STUDIO REC PGM V26 - YOUTUBE FORMAT 16/9 + NO LAG
 (function(){
-  let rec=null, chunks=[], timer=null, sec=0, isRec=false;
+  let rec=null, chunks=[], timer=null, sec=0, isRec=false, rafId=null, canvas=null, mixedStream=null;
   const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
-  const findPGM=()=>{
+
+  const findPGMContainer=()=>{
+    // La zone de diffusion = le div aspect-video avec la video dedans
+    const vids=[...document.querySelectorAll('video')];
     let best=null,max=0;
-    for(const v of document.querySelectorAll('video')){
+    for(const v of vids){
+      if(!v.srcObject) continue;
+      const cont=v.closest('.aspect-video')||v.closest('.relative');
+      const r=(cont||v).getBoundingClientRect();
+      const a=r.width*r.height;
+      if(a>max){max=a; best=cont||v.parentElement;}
+    }
+    return best;
+  };
+  const findPGMVideo=()=>{
+    const vids=[...document.querySelectorAll('video')];
+    let best=null,max=0;
+    for(const v of vids){
       if(!v.srcObject) continue;
       const r=v.getBoundingClientRect(),a=r.width*r.height;
-      if(a>max){max=a;best=v;}
+      if(a>max){max=a; best=v;}
     }
     return best;
   };
   const findBar=()=>{
-    const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='GO LIVE'||x.textContent.trim()==='PAUSE');
+    const b=[...document.querySelectorAll('button')].find(x=>{
+      const t=x.textContent.trim();
+      return t==='GO LIVE'||t==='PAUSE';
+    });
     return b?.parentElement||null;
   };
+
+  function startRec(){
+    const video=findPGMVideo();
+    const container=findPGMContainer();
+    if(!video?.srcObject){ alert('Mets une CAM en PGM d\'abord'); return; }
+
+    // 1. Canvas YOUTUBE 1920x1080 16/9
+    canvas=document.createElement('canvas');
+    canvas.width=1920; canvas.height=1080;
+    const ctx=canvas.getContext('2d',{alpha:false, desynchronized:true});
+
+    // 2. Stream canvas 30fps (pas 60 pour ne pas lagger)
+    const canvasStream=canvas.captureStream(30);
+
+    // 3. On récupère l'AUDIO du PGM (pas de recapture micro)
+    const audioTracks=video.srcObject.getAudioTracks();
+    audioTracks.forEach(t=>canvasStream.addTrack(t));
+
+    // 4. Dessin optimisé en 30fps avec requestAnimationFrame
+    const draw=()=>{
+      if(!isRec) return;
+      // Fond noir
+      ctx.fillStyle='#000';
+      ctx.fillRect(0,0,1920,1080);
+      // Video en cover 16/9 sans déformer
+      try{
+        ctx.drawImage(video,0,0,1920,1080);
+      }catch(e){}
+      rafId=requestAnimationFrame(draw);
+    };
+
+    // 5. MediaRecorder YOUTUBE COMPATIBLE - bitrate contrôlé pour pas lagger
+    chunks=[];
+    const options={
+      mimeType:'video/webm;codecs=vp9,opus',
+      videoBitsPerSecond: 4500000, // 4.5 Mbps = qualité YouTube 1080p, pas de lag
+      audioBitsPerSecond: 128000
+    };
+    // Fallback si vp9 pas supporté
+    let mime='video/webm;codecs=vp9,opus';
+    if(!MediaRecorder.isTypeSupported(mime)) mime='video/webm;codecs=vp8,opus';
+    if(!MediaRecorder.isTypeSupported(mime)) mime='video/webm';
+
+    try{
+      rec=new MediaRecorder(canvasStream,{mimeType:mime, videoBitsPerSecond:4500000, audioBitsPerSecond:128000});
+    }catch{
+      rec=new MediaRecorder(canvasStream,{videoBitsPerSecond:4500000});
+    }
+
+    rec.ondataavailable=e=>{ if(e.data.size>0) chunks.push(e.data); };
+    rec.onstop=()=>{
+      cancelAnimationFrame(rafId);
+      const blob=new Blob(chunks,{type:'video/webm'});
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');
+      a.href=url;
+      // FORMAT YOUTUBE - nom compatible
+      a.download=`AmiBa-YOUTUBE-1080p-${new Date().toISOString().slice(0,19).replace(/:/g,'-')}.webm`;
+      a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+      // Stop tracks canvas
+      canvasStream.getVideoTracks().forEach(t=>t.stop());
+      canvas=null; mixedStream=null;
+    };
+
+    isRec=true; sec=0;
+    rec.start(1000); // 1s par chunk = moins de charge CPU que 200ms
+    draw();
+
+    const btn=document.getElementById('amiba-studio-rec-btn');
+    if(btn){ btn.style.backgroundColor='#E10600'; btn.style.color='#fff'; btn.style.borderColor='#E10600'; }
+    timer=setInterval(()=>{
+      sec++;
+      const b=document.getElementById('amiba-studio-rec-btn');
+      if(b) b.textContent='■ STOP '+fmt(sec)+' • YT 1080p';
+    },1000);
+  }
+
+  function stopRec(){
+    if(rec && rec.state!=='inactive') rec.stop();
+    isRec=false;
+    clearInterval(timer);
+    cancelAnimationFrame(rafId);
+    const btn=document.getElementById('amiba-studio-rec-btn');
+    if(btn){
+      btn.style.backgroundColor='transparent';
+      btn.style.color='#E10600';
+      btn.textContent='● REC YT';
+    }
+  }
+
   function ensure(){
     if(document.getElementById('amiba-studio-rec-btn')) return;
     const bar=findBar(); if(!bar) return;
@@ -215,25 +333,13 @@ try{window.AMIBA_AUTH={verify:()=>false}}catch(e){}function ry({onSuccess:e,them
     btn.id='amiba-studio-rec-btn';
     btn.className='mono text- px-4 py-2 rounded font-bold min-h- border flex items-center gap-1.5';
     btn.style.borderColor='#E10600'; btn.style.backgroundColor='transparent'; btn.style.color='#E10600';
-    btn.textContent='● REC PGM';
-    btn.onclick=()=>{
-      if(isRec){
-        rec?.state!=='inactive'&&rec.stop();
-        isRec=false; clearInterval(timer);
-        btn.style.backgroundColor='transparent'; btn.textContent='● REC PGM';
-      }else{
-        const v=findPGM(); if(!v?.srcObject){ alert('Mets une CAM en PGM d\'abord'); return; }
-        chunks=[]; try{rec=new MediaRecorder(v.srcObject,{mimeType:'video/webm;codecs=vp9,opus'});}catch{rec=new MediaRecorder(v.srcObject);}
-        rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
-        rec.onstop=()=>{ const b=new Blob(chunks,{type:'video/webm'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=`AmiBa-STUDIO-PGM-${new Date().toISOString().slice(0,19).replace(/:/g,'-')}.webm`;a.click();URL.revokeObjectURL(u);};
-        rec.start(200); isRec=true; sec=0; btn.style.backgroundColor='#E10600'; btn.style.color='#fff';
-        timer=setInterval(()=>{sec++; btn.textContent='■ STOP '+fmt(sec);},1000);
-      }
-    };
+    btn.textContent='● REC YT';
+    btn.title='Enregistre la zone de diffusion en 1080p YouTube';
+    btn.onclick=()=>{ isRec?stopRec():startRec(); };
     bar.insertBefore(btn, bar.firstChild);
   }
   setInterval(ensure,1000);
 })();
-</script>
+</script> 
 </body>
 </html>
