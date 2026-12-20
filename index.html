@@ -9,8 +9,8 @@
 <meta property="og:title" content="AmiBa Groupe - Solutions Informatiques">
 <meta property="og:description" content="Votre partenaire technologique pour des solutions sur mesure">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/jpeg" href="image.png">
-<title>AmiBa Groupe </title>
+<link rel="icon" type="image/png" href="image.png">
+<title>AmiBa Groupe</title>
 
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -156,7 +156,20 @@ nav{
   letter-spacing:2px;
   text-transform:uppercase;
 }
-.logo svg{width:38px;height:38px;filter:drop-shadow(0 0 8px var(--red-glow))}
+.logo-img{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid var(--red);
+  box-shadow:0 0 12px var(--red-glow);
+  filter:brightness(.95) contrast(1.1);
+  transition:transform .3s var(--ease),box-shadow .3s;
+}
+.logo:hover .logo-img{
+  transform:scale(1.08);
+  box-shadow:0 0 20px rgba(255,42,42,.8);
+}
 .logo span{color:#fff}
 .logo span b{color:var(--red)}
 
@@ -401,10 +414,26 @@ nav{
 @keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.3)}}
 
 .hero-logo{
-  width:110px;height:110px;
+  width:130px;
+  height:130px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid var(--red);
   margin:0 auto 28px;
-  filter:drop-shadow(0 0 26px var(--red-glow));
+  display:block;
+  box-shadow:
+    0 0 30px var(--red),
+    0 0 60px rgba(255,42,42,.45),
+    inset 0 0 20px rgba(255,42,42,.15);
+  filter:brightness(.95) contrast(1.15);
   animation:floatY 4s ease-in-out infinite;
+  transition:transform .5s var(--ease),box-shadow .5s;
+}
+.hero-logo:hover{
+  transform:scale(1.06);
+  box-shadow:
+    0 0 44px var(--red),
+    0 0 86px rgba(255,42,42,.65);
 }
 @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 
@@ -1402,27 +1431,20 @@ footer::before{
   .contact-form{padding:28px 20px}
   .section-title{letter-spacing:3px}
   .responsable-card{flex-direction:column;text-align:center}
+  .hero-logo{width:100px;height:100px}
+  .logo-img{width:32px;height:32px}
 }
 </style>
 </head>
 <body>
 
 <!-- ============================================================
-     HEADER
+     HEADER — logo avec image.png
      ============================================================ -->
 <header id="header">
   <nav>
     <a href="#hero" class="logo">
-      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="hex" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ff2a2a"/>
-            <stop offset="100%" stop-color="#8b0000"/>
-          </linearGradient>
-        </defs>
-        <polygon points="50,12 86,31 86,69 50,88 14,69 14,31" fill="url(#hex)" stroke="#fff" stroke-width="2"/>
-        <text x="50" y="66" font-family="Orbitron" font-size="28" font-weight="900" fill="#000" text-anchor="middle">AG</text>
-      </svg>
+      <img src="image.png" alt="Logo AmiBa Groupe" class="logo-img">
       <span>AmiBa <b>Groupe</b></span>
     </a>
 
@@ -1469,7 +1491,7 @@ footer::before{
 </div>
 
 <!-- ============================================================
-     HERO
+     HERO — logo avec image.png
      ============================================================ -->
 <section id="hero">
   <div class="hero-grid"></div>
@@ -1478,10 +1500,7 @@ footer::before{
   <div class="hero-content">
     <div class="hero-badge"><span class="dot"></span> SYSTÈME EN LIGNE · 99.99%</div>
 
-    <svg class="hero-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-      <polygon points="50,12 86,31 86,69 50,88 14,69 14,31" fill="#ff2a2a" stroke="#fff" stroke-width="3"/>
-      <text x="50" y="66" font-family="Orbitron" font-size="28" font-weight="900" fill="#000" text-anchor="middle">AG</text>
-    </svg>
+    <img src="image.png" alt="Logo AmiBa Groupe" class="hero-logo">
 
     <h1 class="hero-title">AmiBa Groupe</h1>
     <p class="hero-subtitle">Solutions informatiques · Cybersécurité · Développement</p>
