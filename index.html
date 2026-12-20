@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="AmiBa Groupe - Votre partenaire technologique pour des solutions sur mesure. Services informatiques professionnels.">
-<meta name="keywords" content="informatique, dépannage réseau, sécurité, création web, développement">
+<meta name="keywords" content="informatique, dépannage réseau, sécurité, création web, développement, AmiBa Chat">
 <meta name="author" content="AGBABLI Yawo Emile">
 <meta property="og:title" content="AmiBa Groupe - Solutions Informatiques">
 <meta property="og:description" content="Votre partenaire technologique pour des solutions sur mesure">
@@ -192,6 +192,17 @@ nav{
 }
 .nav-menu a:hover{color:#fff;background:rgba(255,42,42,.08)}
 .nav-menu a:hover::before{transform:scaleX(1)}
+.nav-menu a.chat-link{
+  color:var(--green);
+  border:1px solid rgba(16,185,129,.4);
+  background:rgba(16,185,129,.06);
+}
+.nav-menu a.chat-link:hover{
+  color:#fff;
+  background:rgba(16,185,129,.18);
+  box-shadow:0 0 18px rgba(16,185,129,.35);
+}
+.nav-menu a.chat-link::before{background:var(--green);box-shadow:0 0 10px var(--green)}
 
 .nav-controls{display:flex;align-items:center;gap:8px}
 
@@ -243,6 +254,8 @@ nav{
   transition:color .25s;
 }
 .mobile-menu a:hover{color:var(--red);text-shadow:0 0 14px var(--red-glow)}
+.mobile-menu a.chat-link{color:var(--green)}
+.mobile-menu a.chat-link:hover{color:var(--green);text-shadow:0 0 14px rgba(16,185,129,.6)}
 
 /* ============================================================
    BOUTONS
@@ -297,6 +310,31 @@ nav{
 }
 .btn:hover::after{left:150%}
 
+/* Bouton spécial AmiBa Chat (vert) */
+.btn-chat{
+  border-color:var(--green);
+  background:var(--green);
+  color:#000;
+  box-shadow:0 0 26px rgba(16,185,129,.45);
+}
+.btn-chat:hover{
+  background:#000;
+  color:var(--green);
+  box-shadow:0 0 44px rgba(16,185,129,.85);
+  transform:translateY(-3px);
+}
+.btn-chat-outline{
+  border-color:var(--green);
+  color:var(--green);
+  background:transparent;
+}
+.btn-chat-outline:hover{
+  background:var(--green);
+  color:#000;
+  box-shadow:0 0 44px rgba(16,185,129,.85);
+  transform:translateY(-3px);
+}
+
 /* ============================================================
    HERO
    ============================================================ */
@@ -310,7 +348,6 @@ nav{
   padding:120px 24px 80px;
   font-family:var(--mono);
 }
-/* champ binaire défilant */
 #hero .binary{
   position:absolute;
   inset:0;
@@ -422,6 +459,10 @@ section{position:relative;padding:110px 0;overflow:hidden}
   text-shadow:0 0 12px var(--red),0 0 34px var(--red-glow);
   margin-bottom:14px;
 }
+.section-title.green{
+  color:var(--green);
+  text-shadow:0 0 12px var(--green),0 0 34px rgba(16,185,129,.55);
+}
 .section-subtitle{
   font-family:var(--mono);
   font-size:.95rem;
@@ -431,6 +472,7 @@ section{position:relative;padding:110px 0;overflow:hidden}
   margin:0 auto;
 }
 .section-subtitle::before{content:'> ';color:var(--red)}
+.section-subtitle.green::before{color:var(--green)}
 
 /* ============================================================
    ABOUT / LOGO ZONE
@@ -561,7 +603,97 @@ section{position:relative;padding:110px 0;overflow:hidden}
 .service-card p{color:var(--text-dim);font-size:.92rem}
 
 /* ============================================================
-   CYBERSÉCURITÉ (bloc vedette)
+   AMIBA CHAT (section vedette verte)
+   ============================================================ */
+#amiba-chat{
+  background:linear-gradient(180deg,#06060b,#050a08);
+  position:relative;
+}
+#amiba-chat::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(16,185,129,.12), transparent 45%),
+    radial-gradient(circle at 20% 80%, rgba(34,211,238,.08), transparent 45%);
+  pointer-events:none;
+}
+.chat-grid{
+  display:grid;
+  grid-template-columns:1fr 1.05fr;
+  gap:56px;
+  align-items:center;
+}
+.chat-visual{
+  position:relative;
+  border:2px solid var(--green);
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:
+    0 0 34px rgba(16,185,129,.35),
+    inset 0 0 34px rgba(16,185,129,.08);
+  background:#000;
+}
+.chat-visual img{
+  width:100%;
+  display:block;
+  filter:contrast(1.1) saturate(1.1) brightness(.95);
+  transition:transform .6s var(--ease),filter .6s;
+}
+.chat-visual:hover img{
+  transform:scale(1.04);
+  filter:contrast(1.15) saturate(1.2) brightness(1);
+}
+.chat-visual .corner{
+  position:absolute;width:26px;height:26px;border:3px solid var(--green);
+  z-index:3;
+}
+.chat-visual .corner.tl{top:-2px;left:-2px;border-right:none;border-bottom:none}
+.chat-visual .corner.tr{top:-2px;right:-2px;border-left:none;border-bottom:none}
+.chat-visual .corner.bl{bottom:-2px;left:-2px;border-right:none;border-top:none}
+.chat-visual .corner.br{bottom:-2px;right:-2px;border-left:none;border-top:none}
+
+.chat-live-badge{
+  position:absolute;
+  top:14px;left:14px;
+  background:var(--green);
+  color:#000;
+  font-family:var(--display);
+  font-weight:700;
+  font-size:.72rem;
+  letter-spacing:2px;
+  padding:6px 12px;
+  border-radius:4px;
+  box-shadow:0 0 18px var(--green);
+  animation:livePulse 1.2s infinite;
+  z-index:3;
+}
+@keyframes livePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.06)}}
+
+.chat-list{display:flex;flex-direction:column;gap:14px}
+.chat-feature{
+  background:rgba(0,20,14,.55);
+  border-left:3px solid var(--green);
+  padding:16px 20px;
+  transition:transform .35s var(--ease),background .35s,box-shadow .35s;
+}
+.chat-feature:hover{
+  background:rgba(0,40,28,.85);
+  transform:translateX(10px);
+  box-shadow:0 0 24px rgba(16,185,129,.28);
+}
+.chat-feature .tag{color:var(--green);display:block;margin-bottom:5px;font-size:.74rem}
+.chat-feature p{color:var(--text-dim);font-size:.92rem}
+
+.chat-actions{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+
+/* ============================================================
+   CYBERSÉCURITÉ
    ============================================================ */
 #cyber{background:linear-gradient(180deg,#06060b,#0b0508)}
 .cyber-grid{
@@ -725,7 +857,6 @@ section{position:relative;padding:110px 0;overflow:hidden}
   box-shadow:0 0 18px var(--red);
   animation:livePulse 1.2s infinite;
 }
-@keyframes livePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.06)}}
 .stream-list{display:flex;flex-direction:column;gap:14px}
 .match-info{
   background:rgba(20,0,0,.55);
@@ -1181,7 +1312,7 @@ footer::before{
    RESPONSIVE
    ============================================================ */
 @media (max-width:960px){
-  .about-grid,.cyber-grid,.stream-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+  .about-grid,.chat-grid,.cyber-grid,.stream-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
   .nav-menu{display:none}
   .hamburger{display:flex}
   #hero{padding:120px 20px 70px}
@@ -1191,7 +1322,7 @@ footer::before{
   section{padding:80px 0}
   .nav-menu{display:none}
   .logo span{font-size:.85rem}
-  .hero-cta{flex-direction:column;align-items:center}
+  .hero-cta,.chat-actions{flex-direction:column;align-items:center}
   .btn{width:100%;max-width:300px}
   .store-card{padding:44px 22px}
   .contact-form{padding:28px 20px}
@@ -1223,6 +1354,7 @@ footer::before{
     <ul class="nav-menu">
       <li><a href="#hero">Accueil</a></li>
       <li><a href="#services">Services</a></li>
+      <li><a href="#amiba-chat" class="chat-link">AmiBa Chat</a></li>
       <li><a href="#applications">Applications</a></li>
       <li><a href="#projects">Projets</a></li>
       <li><a href="#team">Équipe</a></li>
@@ -1254,6 +1386,7 @@ footer::before{
 <div class="mobile-menu" id="mobileMenu">
   <a href="#hero">Accueil</a>
   <a href="#services">Services</a>
+  <a href="#amiba-chat" class="chat-link">AmiBa Chat</a>
   <a href="#applications">Applications</a>
   <a href="#projects">Projets</a>
   <a href="#team">Équipe</a>
@@ -1279,7 +1412,7 @@ footer::before{
     <p class="hero-subtitle">Solutions informatiques · Cybersécurité · Développement</p>
 
     <div class="hero-cta">
-      <a href="#contact" class="btn btn-primary">Initialiser contact</a>
+      <a href="#amiba-chat" class="btn btn-chat">Ouvrir AmiBa Chat</a>
       <a href="#services" class="btn btn-outline">Voir services</a>
     </div>
   </div>
@@ -1325,7 +1458,7 @@ footer::before{
         </div>
 
         <div class="hero-cta" style="justify-content:flex-start">
-          <a href="#contact" class="btn btn-primary">Initialiser contact</a>
+          <a href="#amiba-chat" class="btn btn-chat">Découvrir AmiBa Chat</a>
           <a href="#services" class="btn btn-outline">Voir services</a>
         </div>
       </div>
@@ -1363,6 +1496,60 @@ footer::before{
         <div class="service-icon">💻</div>
         <h3>Création Web</h3>
         <p>Sites web et applications web modernes et performantes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     AMIBA CHAT (section dédiée avec image.png)
+     ============================================================ -->
+<section id="amiba-chat">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title green">AmiBa Chat</h2>
+      <p class="section-subtitle green">Messagerie instantanée · Sécurisée · Temps réel</p>
+    </div>
+
+    <div class="chat-grid">
+      <!-- Visuel : image.png (à placer à côté du fichier HTML) -->
+      <div class="chat-visual">
+        <img src="image.png" alt="Aperçu de l'application AmiBa Chat">
+        <span class="corner tl"></span>
+        <span class="corner tr"></span>
+        <span class="corner bl"></span>
+        <span class="corner br"></span>
+        <div class="chat-live-badge">● ONLINE</div>
+        <div class="scan"></div>
+      </div>
+
+      <!-- Fonctionnalités + boutons -->
+      <div class="chat-list">
+        <div class="chat-feature">
+          <span class="tag">>> MESSAGERIE_TEMPS_REEL</span>
+          <p>Échangez instantanément avec vos contacts grâce à une connexion WebSocket persistante.</p>
+        </div>
+        <div class="chat-feature">
+          <span class="tag">>> CHIFFREMENT_BOUT_EN_BOUT</span>
+          <p>Vos conversations sont protégées par un chiffrement de bout en bout. Personne ne peut les lire.</p>
+        </div>
+        <div class="chat-feature">
+          <span class="tag">>> MULTI_PLATEFORME</span>
+          <p>Accessible depuis le web, mobile et desktop. Synchronisation instantanée sur tous vos appareils.</p>
+        </div>
+        <div class="chat-feature">
+          <span class="tag">>> GROUPE_ET_MEDIA</span>
+          <p>Créez des groupes, partagez images, fichiers et messages vocaux en toute simplicité.</p>
+        </div>
+
+        <div class="chat-actions">
+          <a href="https://emileag228.github.io/AmiBa-Informactic/" target="_blank" class="btn btn-chat">
+            Lancer AmiBa Chat
+          </a>
+          <a href="https://emileag228.github.io/AmiBa-Informactic/" target="_blank" class="btn btn-chat-outline">
+            En savoir plus
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -1537,7 +1724,7 @@ footer::before{
       </div>
 
       <div class="project-card">
-        <img src="https://emileag228.github.io/AmiBa-Informactic/amibachat.jpg" alt="Projet 2" class="project-image">
+        <img src="image.png" alt="AmiBa Chat" class="project-image">
         <div class="project-content">
           <h3>Application Mobile</h3>
           <p>Contrôle d'appareils connectés via application mobile native (AmiBa Chat).</p>
@@ -1752,7 +1939,7 @@ footer::before{
   const backToTop = document.getElementById('backToTop');
   backToTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
 
-  /* ---- Thème (inversion légère) ---- */
+  /* ---- Thème ---- */
   const themeToggle = document.getElementById('themeToggle');
   let dark = true;
   themeToggle.addEventListener('click', () => {
@@ -1772,7 +1959,7 @@ footer::before{
     });
   }, { threshold: 0.12 });
 
-  document.querySelectorAll('.service-card, .app-card, .project-card, .team-member, .data-block, .match-info').forEach(el => {
+  document.querySelectorAll('.service-card, .app-card, .project-card, .team-member, .data-block, .match-info, .chat-feature').forEach(el => {
     el.style.opacity = '0';
     el.style.transform = 'translateY(28px)';
     el.style.transition = 'opacity .7s cubic-bezier(.22,.61,.36,1), transform .7s cubic-bezier(.22,.61,.36,1)';
