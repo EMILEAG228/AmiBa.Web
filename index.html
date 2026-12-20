@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="AmiBa Groupe - Votre partenaire technologique pour des solutions sur mesure. Services informatiques professionnels.">
 <meta name="keywords" content="informatique, dépannage réseau, sécurité, création web, développement, AmiBa Chat">
-<meta name="author" content="AGBABLI Yawo Emile">
+<meta name="author" content="EMILE AG">
 <meta property="og:title" content="AmiBa Groupe - Solutions Informatiques">
 <meta property="og:description" content="Votre partenaire technologique pour des solutions sur mesure">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/jpeg" href="test.jpg">
-<title>AmiBa Groupe</title>
+<link rel="icon" type="image/jpeg" href="image.png">
+<title>AmiBa Groupe — EMILE AG</title>
 
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,7 +60,6 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 
-/* Grille de fond globale + vignette */
 body::before{
   content:'';
   position:fixed;
@@ -90,7 +89,6 @@ ul{list-style:none}
 
 ::selection{background:var(--red);color:#000}
 
-/* Scrollbar */
 ::-webkit-scrollbar{width:10px}
 ::-webkit-scrollbar-track{background:#0a0a10}
 ::-webkit-scrollbar-thumb{background:linear-gradient(var(--red),var(--red-dark));border-radius:10px}
@@ -113,7 +111,6 @@ ul{list-style:none}
   text-transform:uppercase;
 }
 
-/* Ligne de scan animée */
 .scan{
   position:absolute;
   left:0;width:100%;height:2px;
@@ -310,7 +307,6 @@ nav{
 }
 .btn:hover::after{left:150%}
 
-/* Bouton spécial AmiBa Chat (vert) */
 .btn-chat{
   border-color:var(--green);
   background:var(--green);
@@ -1142,7 +1138,7 @@ section{position:relative;padding:110px 0;overflow:hidden}
 #contact{background:linear-gradient(180deg,#06060b,#0b0508)}
 .contact-grid{
   display:grid;
-  grid-template-columns:1.2fr 1fr;
+  grid-template-columns:1.1fr 1fr;
   gap:48px;
   align-items:start;
 }
@@ -1191,7 +1187,57 @@ section{position:relative;padding:110px 0;overflow:hidden}
 .form-group input::placeholder,.form-group textarea::placeholder{color:#555}
 .contact-form .btn{width:100%;margin-top:8px}
 
+/* Responsable + coordonnées */
 .contact-info{display:flex;flex-direction:column;gap:16px}
+.responsable-card{
+  position:relative;
+  background:rgba(20,0,0,.55);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:26px 24px;
+  display:flex;
+  align-items:center;
+  gap:20px;
+  box-shadow:0 0 28px rgba(255,42,42,.18),inset 0 0 24px rgba(255,42,42,.04);
+}
+.responsable-card::before,.responsable-card::after{
+  content:'';position:absolute;width:20px;height:20px;border:3px solid var(--red);
+}
+.responsable-card::before{top:-2px;left:-2px;border-right:none;border-bottom:none}
+.responsable-card::after{bottom:-2px;right:-2px;border-left:none;border-top:none}
+.responsable-photo{
+  width:86px;height:86px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid var(--red);
+  box-shadow:0 0 22px rgba(255,42,42,.55);
+  flex-shrink:0;
+  filter:brightness(.92) contrast(1.15);
+}
+.responsable-meta .label{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:2px;
+  color:var(--red);
+  text-transform:uppercase;
+  margin-bottom:4px;
+}
+.responsable-meta h3{
+  font-family:var(--display);
+  font-size:1.15rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:#fff;
+  margin-bottom:6px;
+}
+.responsable-meta p{
+  font-family:var(--mono);
+  font-size:.82rem;
+  color:var(--green);
+  text-shadow:0 0 10px rgba(16,185,129,.5);
+}
+.responsable-meta p::before{content:'● ';}
+
 .info-item{
   display:flex;
   gap:16px;
@@ -1224,7 +1270,17 @@ section{position:relative;padding:110px 0;overflow:hidden}
   color:var(--red);
   margin-bottom:4px;
 }
-.info-content p{color:var(--text-dim);font-size:.9rem}
+.info-content p,
+.info-content a{
+  color:var(--text-dim);
+  font-size:.9rem;
+  font-family:var(--mono);
+  transition:color .25s;
+}
+.info-content a:hover{
+  color:var(--green);
+  text-shadow:0 0 10px rgba(16,185,129,.5);
+}
 
 /* ============================================================
    FOOTER
@@ -1250,6 +1306,14 @@ footer::before{
   text-align:center;
   position:relative;
   z-index:2;
+}
+.footer-logo{
+  width:64px;height:64px;
+  margin:0 auto 18px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid var(--red);
+  box-shadow:0 0 22px rgba(255,42,42,.55);
 }
 .social-icons{
   display:flex;
@@ -1284,6 +1348,16 @@ footer::before{
   margin:6px 0;
 }
 .footer-text::before{content:'> ';color:var(--red)}
+.footer-copy{
+  margin-top:18px;
+  font-family:var(--display);
+  font-size:.78rem;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--red);
+  text-shadow:0 0 12px rgba(255,42,42,.5);
+}
+.footer-copy span{color:#fff}
 
 /* ============================================================
    BACK TO TOP
@@ -1327,6 +1401,7 @@ footer::before{
   .store-card{padding:44px 22px}
   .contact-form{padding:28px 20px}
   .section-title{letter-spacing:3px}
+  .responsable-card{flex-direction:column;text-align:center}
 }
 </style>
 </head>
@@ -1425,7 +1500,7 @@ footer::before{
   <div class="container">
     <div class="about-grid">
       <div class="logo-frame">
-        <img src="https://amibagroue.wordpress.com/wp-content/uploads/2024/12/img_0227-1.jpg" alt="Logo AmiBa Groupe">
+        <img src="image.png" alt="Logo AmiBa Groupe — EMILE AG">
         <div class="logo-corners">
           <span class="tl"></span><span class="tr"></span>
           <span class="bl"></span><span class="br"></span>
@@ -1452,6 +1527,10 @@ footer::before{
             <p>Pare-feu avancé · Cryptographie AES-256 · Intelligence artificielle · Monitoring 24/7 · Réponse automatisée &lt; 0.3s</p>
           </div>
           <div class="data-stream">
+            <span class="label">>> RESPONSABLE</span>
+            <p><span class="status-online">EMILE AG</span> — Fondateur &amp; Développeur Full-Stack</p>
+          </div>
+          <div class="data-stream">
             <span class="label">>> STATUT_ACTUEL</span>
             <p><span class="status-online">[ ONLINE ]</span> Système opérationnel à 99.99%</p>
           </div>
@@ -1459,7 +1538,7 @@ footer::before{
 
         <div class="hero-cta" style="justify-content:flex-start">
           <a href="#amiba-chat" class="btn btn-chat">Découvrir AmiBa Chat</a>
-          <a href="#services" class="btn btn-outline">Voir services</a>
+          <a href="#contact" class="btn btn-outline">Nous contacter</a>
         </div>
       </div>
     </div>
@@ -1512,7 +1591,6 @@ footer::before{
     </div>
 
     <div class="chat-grid">
-      <!-- Visuel : image.png (à placer à côté du fichier HTML) -->
       <div class="chat-visual">
         <img src="image.png" alt="Aperçu de l'application AmiBa Chat">
         <span class="corner tl"></span>
@@ -1523,7 +1601,6 @@ footer::before{
         <div class="scan"></div>
       </div>
 
-      <!-- Fonctionnalités + boutons -->
       <div class="chat-list">
         <div class="chat-feature">
           <span class="tag">>> MESSAGERIE_TEMPS_REEL</span>
@@ -1543,10 +1620,10 @@ footer::before{
         </div>
 
         <div class="chat-actions">
-          <a href="https://emileag228.github.io/AmiBa-Informactic/" target="_blank" class="btn btn-chat">
+          <a href="https://emileag228.github.io/AmiBa-Informactic/" target="_blank" rel="noopener" class="btn btn-chat">
             Lancer AmiBa Chat
           </a>
-          <a href="https://emileag228.github.io/AmiBa-Informactic/" target="_blank" class="btn btn-chat-outline">
+          <a href="https://emileag228.github.io/AmiBa-Informactic/" target="_blank" rel="noopener" class="btn btn-chat-outline">
             En savoir plus
           </a>
         </div>
@@ -1771,7 +1848,7 @@ footer::before{
       <div class="store-content">
         <h2 class="store-title">AmiBa Store</h2>
         <p class="store-subtitle">Schemaplic, Filmora, AutoCAD, Archicad, CorelDRAW et plus encore.</p>
-        <a href="https://emileag228.github.io/AmiBa-Informactic/" target="_blank" class="btn-store">
+        <a href="https://emileag228.github.io/AmiBa-Informactic/" target="_blank" rel="noopener" class="btn-store">
           Accéder au Store <span>🚀</span>
         </a>
       </div>
@@ -1791,18 +1868,18 @@ footer::before{
 
     <div class="team-grid">
       <div class="team-member">
-        <img src="https://i.pravatar.cc/200?img=12" alt="Membre 1" class="member-image">
-        <h3>AGBABLI Yawo Emile</h3>
+        <img src="image.png" alt="EMILE AG" class="member-image">
+        <h3>EMILE AG</h3>
         <p class="member-position">Fondateur · Développeur Full-Stack</p>
         <div class="social-links">
-          <a href="#" class="social-link">G</a>
-          <a href="#" class="social-link">L</a>
-          <a href="#" class="social-link">T</a>
+          <a href="mailto:emileagbabli7@gmail.com" class="social-link" title="Email">✉</a>
+          <a href="tel:+22893896972" class="social-link" title="Téléphone">☎</a>
+          <a href="https://emileag228.github.io/AmiBa-Informactic/" target="_blank" rel="noopener" class="social-link" title="AmiBa Chat">C</a>
         </div>
       </div>
 
       <div class="team-member">
-        <img src="https://i.pravatar.cc/200?img=32" alt="Membre 2" class="member-image">
+        <img src="https://i.pravatar.cc/200?img=32" alt="Équipe Cybersécurité" class="member-image">
         <h3>Équipe Cybersécurité</h3>
         <p class="member-position">Analystes SOC · Pentesters</p>
         <div class="social-links">
@@ -1813,7 +1890,7 @@ footer::before{
       </div>
 
       <div class="team-member">
-        <img src="https://i.pravatar.cc/200?img=45" alt="Membre 3" class="member-image">
+        <img src="https://i.pravatar.cc/200?img=45" alt="Équipe Créative" class="member-image">
         <h3>Équipe Créative</h3>
         <p class="member-position">UI/UX · Design · Multimédia</p>
         <div class="social-links">
@@ -1854,27 +1931,44 @@ footer::before{
       </form>
 
       <div class="contact-info">
-        <div class="info-item">
-          <div class="info-icon">✉</div>
-          <div class="info-content">
-            <h4>Email</h4>
-            <p>contact@amibagroupe.com</p>
+        <!-- Responsable -->
+        <div class="responsable-card">
+          <img src="image.png" alt="EMILE AG" class="responsable-photo">
+          <div class="responsable-meta">
+            <span class="label">>> RESPONSABLE</span>
+            <h3>EMILE AG</h3>
+            <p>Disponible · Réponse &lt; 1h</p>
           </div>
         </div>
+
+        <!-- Téléphone -->
         <div class="info-item">
           <div class="info-icon">☎</div>
           <div class="info-content">
             <h4>Téléphone</h4>
-            <p>+228 00 00 00 00</p>
+            <a href="tel:+22893896972">+228 93 89 69 72</a>
           </div>
         </div>
+
+        <!-- Email -->
+        <div class="info-item">
+          <div class="info-icon">✉</div>
+          <div class="info-content">
+            <h4>Email</h4>
+            <a href="mailto:emileagbabli7@gmail.com">emileagbabli7@gmail.com</a>
+          </div>
+        </div>
+
+        <!-- Localisation -->
         <div class="info-item">
           <div class="info-icon">⌖</div>
           <div class="info-content">
             <h4>Localisation</h4>
-            <p>Lomé, Togo</p>
+            <p>Adidogome, Lomé — TOGO</p>
           </div>
         </div>
+
+        <!-- Support -->
         <div class="info-item">
           <div class="info-icon">⏱</div>
           <div class="info-content">
@@ -1892,14 +1986,20 @@ footer::before{
      ============================================================ -->
 <footer>
   <div class="footer-content">
+    <img src="image.png" alt="EMILE AG" class="footer-logo">
+
     <div class="social-icons">
-      <a href="#" class="social-icon">F</a>
-      <a href="#" class="social-icon">G</a>
-      <a href="#" class="social-icon">L</a>
-      <a href="#" class="social-icon">T</a>
+      <a href="mailto:emileagbabli7@gmail.com" class="social-icon" title="Email">✉</a>
+      <a href="tel:+22893896972" class="social-icon" title="Téléphone">☎</a>
+      <a href="https://emileag228.github.io/AmiBa-Informactic/" target="_blank" rel="noopener" class="social-icon" title="AmiBa Chat">C</a>
+      <a href="https://emileag228.github.io/emileag-portfolio/" target="_blank" rel="noopener" class="social-icon" title="Portfolio">P</a>
     </div>
-    <p class="footer-text">© 2025 AmiBa Groupe — Tous droits réservés</p>
-    <p class="footer-text">Créé par AGBABLI Yawo Emile</p>
+
+    <p class="footer-text">AmiBa Groupe — Solutions Informatiques</p>
+    <p class="footer-text">Adidogome, Lomé — TOGO</p>
+    <p class="footer-text">+228 93 89 69 72 · emileagbabli7@gmail.com</p>
+
+    <p class="footer-copy">Copyright <span>@EMILE-AG</span> — Tous droits réservés</p>
   </div>
 </footer>
 
@@ -1959,7 +2059,7 @@ footer::before{
     });
   }, { threshold: 0.12 });
 
-  document.querySelectorAll('.service-card, .app-card, .project-card, .team-member, .data-block, .match-info, .chat-feature').forEach(el => {
+  document.querySelectorAll('.service-card, .app-card, .project-card, .team-member, .data-block, .match-info, .chat-feature, .info-item, .responsable-card').forEach(el => {
     el.style.opacity = '0';
     el.style.transform = 'translateY(28px)';
     el.style.transition = 'opacity .7s cubic-bezier(.22,.61,.36,1), transform .7s cubic-bezier(.22,.61,.36,1)';
